@@ -20,8 +20,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   var window: UIWindow?
 
   func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Boo {
+    // 1: ウィンドウをインスタンス化する
     self.window = UIWindow(frame: UIScreen.main.bounds)
+    // 2: メインストーリーボードをロードし, その最初のViewControllerをインスタンス化する
     self.window?.routeViewController = UINavigationController(rootViewController: <表示したいViewControllerを入れる>)
+    // 3: 新しいViewControllerをウィンドウのrootViewContorllerプロパティに割り当ててから, ウィンドウを表示する.
     self.window?.makeKeyAndVisible()
 
     return true
@@ -66,4 +69,17 @@ int main(int argc, char* argv[]) {
 + タッチイベントやモーションイベントをこのクラスが管理している
 + UIViewクラスを継承しているUITextFieldクラスやUITextViewクラスは, UIResponderのプロパティやメソッドを使える
 
-###
+### UIApplicationDelegateプロトコル
++ アプリの共有動作を管理するために使用する一連のメソッドを宣言しているクラス?関数?
++ JavaやC++のインターフェース的な役割
++ プロトコルを適用したクラス(UIApplicationクラス)にメソッドを強制する
++ 強制されたメソッドは, 起動完了時・終了時, メモリの低下, 重要な変更の発生など, アプリケーション実行中に置けるキーイベント(重要なイベント)として実行される 
+
+
+### application(_:didFinishLaunchingWithOptions:)
++ UIApplicationDelegateに含まれるメソッドのapplication(_:didFinishWithOptions:)は, 起動プロセスがほぼ完了し, アプリを実行する準備がほぼ整ったことをデリゲートに伝える.
++ このメソッドを使用する場合, 最後にBool値を返す必要がある.
++ アプリがURLリソースを処理できないか, ユーザーアクティビティを続行できない場合は, falseを返す.
++ リモート通知の結果としてアプリが起動された場合は戻り値は無視される.
+
+
